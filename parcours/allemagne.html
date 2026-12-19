@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Études en Allemagne – Kleiton Kitani</title>
+<meta name="description" content="Études d'informatique de Kleiton Kitani à la Hochschule Furtwangen (Allemagne) en 2024-2025 : projet Green Coding, sécurité réseau, administration réseau, IA et cybersécurité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../index.html" class="logo">~/kleiton<span>.kitani</span></a>
+    <div class="links">
+      <a href="../index.html#parcours">← Parcours</a>
+      <a href="../index.html#contact">Contact</a>
+      <button id="theme" aria-label="Changer de thème">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">Accueil</a> / <a href="../index.html#parcours">Parcours</a> / Allemagne</p>
+    <h1>Études d'informatique en Allemagne</h1>
+    <p class="role">Hochschule Furtwangen (HFU) · informatique générale · semestre d'hiver 2024-2025 et semestre d'été 2025. Tous les cours, rapports et présentations étaient <strong>en allemand</strong>. Modules suivis, sans diplôme obtenu.</p>
+  </div>
+</header>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="year-h"><p class="label">HFU Furtwangen · 2024-2025</p></div>
+    <h2>Projets et travaux pratiques</h2>
+    <p class="lead">Une sélection de mes rendus : un projet de groupe et les travaux pratiques des modules de réseau, de sécurité et d'intelligence artificielle.</p>
+
+    <div class="tabs" role="tablist" aria-label="Travaux réalisés en Allemagne">
+      <button class="tab" role="tab" id="tab-green" aria-controls="p-green" aria-selected="true"><span class="code">Projet</span>Green Coding</button>
+      <button class="tab" role="tab" id="tab-ns" aria-controls="p-ns" aria-selected="false"><span class="code">Netzwerksicherheit</span>Sécurité réseau</button>
+      <button class="tab" role="tab" id="tab-nm" aria-controls="p-nm" aria-selected="false"><span class="code">Netzwerkmanagement</span>Administration réseau</button>
+      <button class="tab" role="tab" id="tab-ki" aria-controls="p-ki" aria-selected="false"><span class="code">KI für Cyber</span>IA et cybersécurité</button>
+    </div>
+
+    <!-- GREEN CODING -->
+    <div class="panel" role="tabpanel" id="p-green" aria-labelledby="tab-green">
+      <h3 class="sub-h" style="margin-top:0">Green Coding : réduire la consommation d'énergie du code grâce à l'IA</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Projet de semestre · groupe de quatre · semestre d'hiver 2024-2025 · rapport de 22 pages en allemand</p>
+          <p>Le « green coding » consiste à écrire du code qui consomme moins d'énergie, en choisissant de meilleurs algorithmes et en évitant les calculs inutiles. Notre objectif : le prouver par la mesure, puis voir si une IA peut appliquer ces principes automatiquement.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Mesure :</strong> avec CodeCarbon, nous avons comparé deux versions d'un même calcul (suite de Fibonacci). La version optimisée consomme beaucoup moins de temps, d'énergie et de CO₂.</li>
+            <li><strong>Optimisation par IA :</strong> tests de plusieurs modèles de langage (GPT-2, puis Qwen 2.5 de 0,5 à 7 milliards de paramètres) dans Google Colab, pour réécrire du code en « code vert ». La version à 3 milliards s'est révélée le meilleur compromis.</li>
+            <li><strong>Rendus :</strong> trois rapports d'avancement, un rapport final, un poster et une présentation orale.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">CodeCarbon</span><span class="chip">Hugging Face</span><span class="chip">Qwen 2.5</span><span class="chip">Google Colab</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Mener un projet de recherche en équipe, en allemand, de la recherche documentaire jusqu'à la présentation. J'ai aussi appris à mettre en place une mesure fiable avant de tirer des conclusions.</p>
+          </div>
+          <div class="block improve">
+            <h3>Limites</h3>
+            <p>Les petits modèles produisaient parfois un code incohérent. Pour aller plus loin, il faudrait des modèles spécialisés dans le code et une mesure sur des programmes plus réalistes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-poster.jpg"><img src="../assets/preuves/de-greencoding-poster.jpg" alt="Poster du projet Green Coding" loading="lazy"></button><figcaption><b>Poster du projet</b>Démarche en trois étapes : mesurer, optimiser, valider.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-energie.jpg"><img src="../assets/preuves/de-greencoding-energie.jpg" alt="Durée, énergie et émissions mesurées avec CodeCarbon" loading="lazy"></button><figcaption><b>Mesures CodeCarbon</b>Durée, énergie consommée et émissions : code optimisé contre code non optimisé.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-code.jpg"><img src="../assets/preuves/de-greencoding-code.jpg" alt="Script de mesure du code vert et non vert" loading="lazy"></button><figcaption><b>Script de mesure</b>Les deux versions du calcul, mesurées avec CodeCarbon.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- NETZWERKSICHERHEIT -->
+    <div class="panel" role="tabpanel" id="p-ns" aria-labelledby="tab-ns" hidden>
+      <h3 class="sub-h" style="margin-top:0">Sécurité réseau : attaquer en laboratoire pour apprendre à protéger</h3>
+      <p class="lead">Travaux pratiques du semestre d'été 2025, avec un rapport à mon nom pour chacun. Les attaques ont été réalisées uniquement dans des machines virtuelles et des conteneurs prévus pour l'exercice.</p>
+      <div class="comp">
+        <div class="block">
+          <h3>Les travaux pratiques</h3>
+          <ul class="list">
+            <li><strong>Déni de service :</strong> script Python (Scapy) envoyant un flot de paquets SYN avec de fausses adresses vers un serveur Apache, puis analyse dans Wireshark.</li>
+            <li><strong>Infrastructure de certificats (PKI) :</strong> autorité de certification créée avec HashiCorp Vault, certificat délivré pour un serveur, puis HTTPS activé sur Apache.</li>
+            <li><strong>VPN IPsec :</strong> analyse d'une capture réseau et explication de l'échange de clés IKE (phases 1 et 2, Diffie-Hellman).</li>
+            <li><strong>Routage et homme du milieu :</strong> réseau de conteneurs Docker avec routes statiques, puis empoisonnement ARP permettant de lire tout le trafic entre deux machines.</li>
+            <li><strong>Pare-feu applicatif (WAF) :</strong> injection SQL sur la boutique de test OWASP Juice Shop, puis protection avec ModSecurity devant nginx : l'attaque est alors bloquée.</li>
+          </ul>
+          <div class="chips"><span class="chip">Scapy</span><span class="chip">Wireshark</span><span class="chip">HashiCorp Vault</span><span class="chip">IPsec</span><span class="chip">Docker</span><span class="chip">ModSecurity</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Comprendre une attaque de l'intérieur permet de choisir la bonne protection : chiffrement contre l'écoute, pare-feu applicatif contre l'injection, filtrage contre le déni de service.</p>
+          </div>
+          <div class="block improve">
+            <h3>À retenir</h3>
+            <p>Dans le TP du pare-feu applicatif, il ne suffisait pas d'activer ModSecurity : il fallait aussi fermer l'accès direct à l'application, sinon l'attaquant contournait la protection.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/de-synflood-wireshark.jpg"><img src="../assets/preuves/de-synflood-wireshark.jpg" alt="Flot de paquets SYN dans Wireshark" loading="lazy"></button><figcaption><b>Déni de service</b>Paquets SYN aux adresses falsifiées, vus dans Wireshark.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-pki-vault.jpg"><img src="../assets/preuves/de-pki-vault.jpg" alt="Autorité de certification dans HashiCorp Vault" loading="lazy"></button><figcaption><b>PKI avec Vault</b>Autorité de certification et rôle de délivrance des certificats.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-arp-spoofing.jpg"><img src="../assets/preuves/de-arp-spoofing.jpg" alt="Empoisonnement ARP en laboratoire" loading="lazy"></button><figcaption><b>Homme du milieu</b>Empoisonnement ARP depuis le conteneur attaquant.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-juice-shop.jpg"><img src="../assets/preuves/de-juice-shop.jpg" alt="Boutique de test OWASP Juice Shop" loading="lazy"></button><figcaption><b>Injection SQL</b>Connexion sans mot de passe sur la boutique de test.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-waf-403.jpg"><img src="../assets/preuves/de-waf-403.jpg" alt="Requête bloquée par le pare-feu applicatif" loading="lazy"></button><figcaption><b>Pare-feu applicatif</b>La même attaque, bloquée par ModSecurity (erreur 403).</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- NETZWERKMANAGEMENT -->
+    <div class="panel" role="tabpanel" id="p-nm" aria-labelledby="tab-nm" hidden>
+      <h3 class="sub-h" style="margin-top:0">Administration réseau : services et sécurisation d'un réseau d'entreprise</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Les travaux pratiques</h3>
+          <p class="meta">Semestre d'été 2025 · certains TP réalisés en binôme avec Schaker Yasin</p>
+          <ul class="list">
+            <li><strong>DHCP et NAT :</strong> attribution automatique des adresses aux postes et accès à Internet par traduction d'adresses, sur des serveurs Debian.</li>
+            <li><strong>DNS :</strong> serveur BIND9 avec zone directe et zone inverse pour un domaine de l'université, vérifié avec dig.</li>
+            <li><strong>Serveur web :</strong> Apache, puis HTTPS avec un certificat auto-signé.</li>
+            <li><strong>Docker :</strong> déploiement de WordPress et de sa base de données avec Docker Compose, accessible par le nom de domaine configuré.</li>
+          </ul>
+          <div class="chips"><span class="chip">Debian</span><span class="chip">DHCP</span><span class="chip">BIND9</span><span class="chip">Apache</span><span class="chip">Docker Compose</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Rapport et exposé personnels</h3>
+            <p>J'ai rédigé un rapport et présenté un exposé, en allemand, sur les stratégies de sécurisation d'un réseau d'entreprise : découpage en zones, types de pare-feu (filtrage de paquets, inspection d'état, proxy, nouvelle génération), et mesures adaptées aux PME.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/de-dns-dig.jpg"><img src="../assets/preuves/de-dns-dig.jpg" alt="Test du serveur DNS avec dig" loading="lazy"></button><figcaption><b>DNS BIND9</b>Résolution du nom vérifiée avec dig.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-apache-https.jpg"><img src="../assets/preuves/de-apache-https.jpg" alt="Configuration HTTPS d'Apache" loading="lazy"></button><figcaption><b>Apache en HTTPS</b>Hôte virtuel configuré avec le certificat.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-wordpress.jpg"><img src="../assets/preuves/de-wordpress.jpg" alt="Site WordPress déployé avec Docker" loading="lazy"></button><figcaption><b>WordPress sous Docker</b>Le site déployé et accessible.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- KI FUER CYBER -->
+    <div class="panel" role="tabpanel" id="p-ki" aria-labelledby="tab-ki" hidden>
+      <h3 class="sub-h" style="margin-top:0">IA et cybersécurité : détecter les attaques avec le machine learning</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Les travaux pratiques</h3>
+          <p class="meta">Semestre d'été 2025 · notebooks Jupyter en Python</p>
+          <ul class="list">
+            <li><strong>Analyse de trafic :</strong> statistiques d'une capture réseau dans Wireshark (paquets, adresses, requêtes HTTP, numéros de séquence TCP).</li>
+            <li><strong>Qualité des données :</strong> traitement des valeurs manquantes avant l'entraînement d'un modèle.</li>
+            <li><strong>Classification de trafic :</strong> comparaison d'un arbre de décision et des k plus proches voisins à l'aide des courbes ROC.</li>
+            <li><strong>Détection d'anomalies :</strong> réseau de neurones entraîné sur le jeu de données IoT-23, qui contient du trafic d'objets connectés infectés.</li>
+            <li><strong>Détection de logiciels malveillants :</strong> premières règles YARA.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Jupyter</span><span class="chip">Wireshark</span><span class="chip">YARA</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Un modèle n'est utile que si les données sont propres et si on choisit la bonne mesure : en sécurité, rater une attaque coûte bien plus cher qu'une fausse alerte.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/de-ki-roc.jpg"><img src="../assets/preuves/de-ki-roc.jpg" alt="Courbes ROC des deux modèles" loading="lazy"></button><figcaption><b>Classification</b>Courbes ROC : arbre de décision contre k plus proches voisins.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-ki-ann.jpg"><img src="../assets/preuves/de-ki-ann.jpg" alt="Précision du réseau de neurones" loading="lazy"></button><figcaption><b>Détection d'anomalies</b>Précision du réseau de neurones au fil de l'entraînement.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-ki-tcp.jpg"><img src="../assets/preuves/de-ki-tcp.jpg" alt="Numéros de séquence TCP dans Wireshark" loading="lazy"></button><figcaption><b>Analyse de trafic</b>Évolution des numéros de séquence TCP d'une connexion.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="mono">hébergé sur GitHub Pages</span></div>
+</footer>
+
+<dialog id="zoom" aria-label="Agrandissement de la preuve">
+  <button class="close" aria-label="Fermer">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../assets/site.js?v=2"></script>
+</body>
+</html>

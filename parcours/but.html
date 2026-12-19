@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
     <p class="lead">Une sélection de travaux réalisés depuis la rentrée : supervision d'infrastructure, analyse de risques et projet d'objet connecté.</p>
 
     <div class="tabs" role="tablist" aria-label="Projets de 3e année">
-      <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision</button>
+      <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision et SIEM</button>
       <button class="tab" role="tab" id="tab-risk" aria-controls="p-risk" aria-selected="false"><span class="code">GRC</span>Analyse de risques</button>
       <button class="tab" role="tab" id="tab-ad" aria-controls="p-ad" aria-selected="false"><span class="code">AD</span>Sécurité Active Directory</button>
       <button class="tab" role="tab" id="tab-audit" aria-controls="p-audit" aria-selected="false"><span class="code">R5.Cyber.10</span>Audit de sécurité</button>
@@ -80,6 +80,40 @@
         <figure class="proof"><button data-src="../assets/preuves/zabbix-decouverte.jpg"><img src="../assets/preuves/zabbix-decouverte.jpg" alt="Règle de découverte réseau Zabbix" loading="lazy"></button><figcaption><b>Découverte du réseau</b>Règle de découverte sur 172.18.0.0/24 avec les services testés.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/zabbix-snmp-routeur.jpg"><img src="../assets/preuves/zabbix-snmp-routeur.jpg" alt="Trafic du routeur supervisé en SNMP" loading="lazy"></button><figcaption><b>Supervision SNMP</b>Trafic reçu et envoyé sur l'interface eth0 du routeur.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/zabbix-alertes-discord.jpg"><img src="../assets/preuves/zabbix-alertes-discord.jpg" alt="Alertes Zabbix reçues dans Discord" loading="lazy"></button><figcaption><b>Alertes dans Discord</b>Apparition puis résolution automatique d'un problème sur le serveur nginx.</figcaption></figure>
+      </div>
+
+      <h3 class="sub-h">Déployer un SIEM Wazuh et enquêter sur une intrusion</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">TP individuel · décembre 2026 · document d'exploitation et rapport d'analyse de 20 pages</p>
+          <p>J'ai installé le SIEM Wazuh 4.14 dans des conteneurs Docker, déployé un agent sur mon poste Debian et rédigé la procédure d'exploitation complète. J'ai ensuite utilisé Wazuh pour analyser la sécurité de mon poste, puis pour reconstituer une attaque à partir de ses alertes.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Vulnérabilités :</strong> près de 8 000 vulnérabilités remontées sur le poste, dont une faille critique de Firefox (CVSS 9,6) analysée en détail, avec sa correction.</li>
+            <li><strong>Conformité :</strong> 36 % de conformité au référentiel CIS Debian 13, avec l'analyse d'un point non conforme et de sa correction.</li>
+            <li><strong>Mini-SOC :</strong> reconstitution minute par minute d'une intrusion sur un serveur web : sondage des chemins sensibles, force brute sur la page d'administration (9 échecs puis réussite), dépôt d'un web shell, création d'un compte caché et persistance.</li>
+            <li><strong>Synthèse MITRE ATT&amp;CK :</strong> chaque étape rattachée à une tactique, et deux actions de l'attaquant qui n'ont déclenché aucune alerte, donc des trous de détection à combler.</li>
+          </ul>
+          <div class="chips"><span class="chip">Wazuh</span><span class="chip">Docker</span><span class="chip">CIS Benchmark</span><span class="chip">CVE / CVSS</span><span class="chip">MITRE ATT&amp;CK</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Je sais lire des alertes comme un analyste : croiser plusieurs sources pour confirmer un fait, distinguer un trafic normal d'un outil automatisé, et reconstituer la chronologie d'une attaque.</p>
+          </div>
+          <div class="block improve">
+            <h3>Ce que j'en retiens</h3>
+            <p>Un SIEM ne voit que ce qu'on lui fait surveiller : l'ajout du compte à un groupe privilégié et la tâche planifiée de l'attaquant n'ont produit aucune alerte. Repérer ces angles morts fait partie du travail.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-vulnerabilites.jpg"><img src="../assets/preuves/wazuh-vulnerabilites.jpg" alt="Tableau de bord des vulnérabilités Wazuh" loading="lazy"></button><figcaption><b>Wazuh · Vulnérabilités</b>Vulnérabilités du poste classées par sévérité.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-conformite-cis.jpg"><img src="../assets/preuves/wazuh-conformite-cis.jpg" alt="Conformité au référentiel CIS Debian 13" loading="lazy"></button><figcaption><b>Wazuh · Conformité CIS</b>Score de 36 % sur le référentiel CIS Debian Linux 13.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-chasse-alertes.jpg"><img src="../assets/preuves/wazuh-chasse-alertes.jpg" alt="Alertes de l'intrusion dans Wazuh" loading="lazy"></button><figcaption><b>Mini-SOC · Alertes</b>Les 29 alertes de l'intrusion, toutes émises par la même adresse.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-connexion-reussie.jpg"><img src="../assets/preuves/wazuh-connexion-reussie.jpg" alt="Alerte de connexion réussie après la force brute" loading="lazy"></button><figcaption><b>Mini-SOC · Compte compromis</b>Connexion réussie sur la page d'administration après la force brute.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-webshell.jpg"><img src="../assets/preuves/wazuh-webshell.jpg" alt="Alerte de dépôt d'un web shell" loading="lazy"></button><figcaption><b>Mini-SOC · Web shell</b>Tentative de dépôt d'un outil d'accès à distance.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/wazuh-compte-cree.jpg"><img src="../assets/preuves/wazuh-compte-cree.jpg" alt="Alerte de création d'un compte" loading="lazy"></button><figcaption><b>Mini-SOC · Persistance</b>Création d'un compte imitant un compte de service.</figcaption></figure>
       </div>
     </div>
 
@@ -141,9 +175,10 @@
             <li><strong>Audit de l'annuaire</strong> avec PingCastle, Purple Knight et Specops Password Auditor, chaque constat étant prouvé en PowerShell. Rapport pour la direction : mots de passe d'administration lisibles par tous, comptes de service trop privilégiés, salariés partis encore actifs, 95 % des comptes partageant le même mot de passe.</li>
             <li><strong>Durcissement et modèle d'administration par tiers</strong> avec HardenAD : comptes séparés pour le contrôleur de domaine, les serveurs et les postes, groupe Protected Users, nettoyage des groupes à privilèges. Chaque correction est vérifiée, puis l'audit est relancé.</li>
             <li><strong>Investigation d'un incident</strong> : configuration de l'audit Windows, de Sysmon et des journaux PowerShell, puis reconstitution d'une intrusion simulée sur le poste, à la main, avec un script PowerShell de chronologie que j'ai écrit, et avec Hayabusa. Rapport d'incident avec la chronologie, les traces de persistance et les mesures prises.</li>
+            <li><strong>Durcissement des systèmes et supervision</strong> : durcissement des serveurs et des postes Windows (base de sécurité OSConfig, Windows LAPS, LDAP signé), puis déploiement du SIEM Wazuh pour centraliser les journaux et détecter une intrusion.</li>
             <li><strong>Audit des droits du serveur de fichiers</strong> : partages ouverts à tous, données de paie lisibles par tout le personnel, mots de passe en clair, puis une proposition de droits par service.</li>
           </ul>
-          <div class="chips"><span class="chip">Active Directory</span><span class="chip">PingCastle</span><span class="chip">HardenAD</span><span class="chip">Tiering</span><span class="chip">Sysmon</span><span class="chip">Hayabusa</span><span class="chip">PowerShell</span></div>
+          <div class="chips"><span class="chip">Active Directory</span><span class="chip">PingCastle</span><span class="chip">HardenAD</span><span class="chip">Tiering</span><span class="chip">Sysmon</span><span class="chip">Hayabusa</span><span class="chip">Wazuh</span><span class="chip">PowerShell</span></div>
         </div>
         <div class="side">
           <div class="block">

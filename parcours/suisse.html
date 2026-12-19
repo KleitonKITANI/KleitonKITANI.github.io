@@ -42,7 +42,7 @@
       <button class="tab" role="tab" id="tab-dns" aria-controls="p-dns" aria-selected="false"><span class="code">cysL</span>DNS et messagerie</button>
       <button class="tab" role="tab" id="tab-expo" aria-controls="p-expo" aria-selected="false"><span class="code">cysL</span>Analyse d'exposition</button>
       <button class="tab" role="tab" id="tab-sysad" aria-controls="p-sysad" aria-selected="false"><span class="code">sysad</span>Administration système</button>
-      <button class="tab" role="tab" id="tab-netsi" aria-controls="p-netsi" aria-selected="false"><span class="code">netsi</span>Réseau multisite</button>
+      <button class="tab" role="tab" id="tab-netsi" aria-controls="p-netsi" aria-selected="false"><span class="code">netsi</span>Sécurité réseau</button>
       <button class="tab" role="tab" id="tab-ml" aria-controls="p-ml" aria-selected="false"><span class="code">ML</span>Machine learning</button>
       <button class="tab" role="tab" id="tab-gov" aria-controls="p-gov" aria-selected="false"><span class="code">ITFS · ITSM</span>Gouvernance IT</button>
     </div>
@@ -179,25 +179,34 @@
 
     <!-- NETSI -->
     <div class="panel" role="tabpanel" id="p-netsi" aria-labelledby="tab-netsi" hidden>
-      <h3 class="sub-h" style="margin-top:0">Réseau d'entreprise multisite segmenté et chiffré</h3>
+      <h3 class="sub-h" style="margin-top:0">Sécurité réseau : segmenter, filtrer et relier des sites</h3>
       <div class="comp">
         <div class="block">
-          <h3>Le projet</h3>
-          <p class="meta">Module netsi (sécurité réseau) · automne 2025 · documentation rédigée par moi</p>
-          <p>Conception et documentation du réseau de deux sites d'une entreprise, reliés à travers un réseau étendu.</p>
+          <h3>Laboratoire sur passerelle UniFi</h3>
+          <p class="meta">Module netsi (sécurité réseau) · automne 2025 · en binôme avec Odelia Sajtschik · fiche de réponses en allemand</p>
+          <p>Sur une vraie passerelle UniFi, nous avons configuré le réseau d'un site, en justifiant chaque choix.</p>
           <ul class="list" style="margin-top:12px">
-            <li><strong>Segmentation :</strong> quatre VLAN par site (administration, employés, visiteurs, serveurs), routés par des sous-interfaces 802.1Q.</li>
-            <li><strong>Filtrage :</strong> listes de contrôle d'accès entre les VLAN. Les visiteurs sont isolés, et seuls les employés peuvent joindre les serveurs.</li>
-            <li><strong>Liaison entre sites :</strong> tunnel VPN IPsec chiffrant tout le trafic entre les deux sites.</li>
+            <li><strong>Segmentation :</strong> quatre réseaux séparés par VLAN (administration, utilisateurs, serveurs, DMZ), chacun rattaché à une zone de pare-feu.</li>
+            <li><strong>Ports :</strong> groupes de ports physiques dédiés à chaque VLAN.</li>
+            <li><strong>Protection :</strong> prévention d'intrusion (IPS), protection contre les logiciels malveillants et filtrage DNS des domaines dangereux.</li>
+            <li><strong>VPN :</strong> tunnel IPsec entre notre site et celui d'une autre équipe.</li>
           </ul>
-          <div class="chips"><span class="chip">VLAN</span><span class="chip">802.1Q</span><span class="chip">ACL</span><span class="chip">IPsec</span><span class="chip">Cisco</span></div>
+          <div class="chips"><span class="chip">UniFi</span><span class="chip">VLAN</span><span class="chip">Zones de pare-feu</span><span class="chip">IPS</span><span class="chip">IPsec</span></div>
         </div>
         <div class="side">
           <div class="block">
+            <h3>Réseau multisite sous Cisco</h3>
+            <p>J'ai aussi rédigé la documentation d'un réseau de deux sites sur matériel Cisco : quatre VLAN par site routés par sous-interfaces 802.1Q, des listes de contrôle d'accès entre VLAN (les visiteurs sont isolés, seuls les employés joignent les serveurs) et un tunnel IPsec entre les sites.</p>
+          </div>
+          <div class="block">
             <h3>Ce que j'ai acquis</h3>
-            <p>Partir des besoins de sécurité (qui doit accéder à quoi) pour en déduire le plan d'adressage, les VLAN et les règles de filtrage, puis justifier chaque règle par écrit.</p>
+            <p>Partir des besoins de sécurité (qui doit accéder à quoi) pour en déduire les réseaux, les zones et les règles, et savoir les appliquer aussi bien en ligne de commande Cisco que sur une interface graphique.</p>
           </div>
         </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/ch-netsi-vlans-unifi.jpg"><img src="../assets/preuves/ch-netsi-vlans-unifi.jpg" alt="Réseaux VLAN configurés sur la passerelle UniFi" loading="lazy"></button><figcaption><b>Segmentation</b>Les réseaux et VLAN configurés sur notre passerelle.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-netsi-vpn-unifi.jpg"><img src="../assets/preuves/ch-netsi-vpn-unifi.jpg" alt="Configuration du VPN IPsec entre sites" loading="lazy"></button><figcaption><b>VPN entre sites</b>Tunnel IPsec vers l'équipe voisine (adresse publique masquée).</figcaption></figure>
       </div>
     </div>
 

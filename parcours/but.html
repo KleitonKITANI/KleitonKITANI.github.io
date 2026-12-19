@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUT R&amp;T – Kleiton Kitani</title>
-<meta name="description" content="Parcours BUT Réseaux et Télécommunications de Kleiton Kitani à l'IUT de Colmar : compétences, SAE, apprentissages critiques et preuves.">
+<meta name="description" content="Parcours BUT Réseaux et Télécommunications de Kleiton Kitani à l'IUT de Colmar : projets de 3e année en cybersécurité, compétences de 1re année, SAE et preuves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,6 +30,142 @@
     <p class="role">IUT de Colmar · 1ʳᵉ année en 2023-2024, 3ᵉ année parcours <strong>Cybersécurité</strong> en 2026-2027.</p>
   </div>
 </header>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="year-h"><p class="label">3ᵉ année · 2026-2027 · parcours Cybersécurité</p></div>
+    <h2>Projets de 3ᵉ année</h2>
+    <p class="lead">Une sélection de travaux réalisés depuis la rentrée : supervision d'infrastructure, analyse de risques et projet d'objet connecté.</p>
+
+    <div class="tabs" role="tablist" aria-label="Projets de 3e année">
+      <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision</button>
+      <button class="tab" role="tab" id="tab-risk" aria-controls="p-risk" aria-selected="false"><span class="code">GRC</span>Analyse de risques</button>
+      <button class="tab" role="tab" id="tab-lora" aria-controls="p-lora" aria-selected="false"><span class="code">SAE 5.01</span>LoRaWAN</button>
+    </div>
+
+    <!-- SUPERVISION ZABBIX -->
+    <div class="panel" role="tabpanel" id="p-sup" aria-labelledby="tab-sup">
+      <h3 class="sub-h" style="margin-top:0">Superviser une infrastructure avec Zabbix</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">TP individuel · novembre 2026 · rapport de 25 pages</p>
+          <p>J'ai déployé Zabbix 7.4 sous Docker (serveur, interface web, base PostgreSQL, agent), puis supervisé un petit réseau de conteneurs : serveur web, application web, serveur SSH, routeur et commutateur.</p>
+          <ul class="list" style="margin-top:12px">
+            <li>Découverte automatique du réseau (ICMP, agent, HTTP, SSH, TCP, SNMP) : 11 équipements détectés.</li>
+            <li>Agent Zabbix en mode passif, puis Agent 2 en mode actif sur le serveur nginx.</li>
+            <li>Routeur et commutateur supervisés en SNMPv2, sans agent.</li>
+            <li>Supervision d'un site web et d'une API publique (état d'un service extrait du JSON).</li>
+            <li>Tableaux de bord, déclencheurs d'alerte et envoi des alertes dans un salon Discord.</li>
+            <li>Envoi de mesures avec zabbix_sender et correction automatique d'un incident par script.</li>
+          </ul>
+          <div class="chips"><span class="chip">Zabbix</span><span class="chip">Docker</span><span class="chip">SNMPv2</span><span class="chip">nginx</span><span class="chip">Webhook</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Je comprends la différence entre les modes passif et actif et ce qu'elle change sur les flux (ports 10050 et 10051). Je sais construire une supervision complète : collecte, seuils d'alerte, notification puis remédiation.</p>
+          </div>
+          <div class="block improve">
+            <h3>Problèmes résolus</h3>
+            <p>Un conflit d'adresses entre deux réseaux Docker empêchait le démarrage : je l'ai identifié et supprimé l'ancien réseau. L'Agent 2 s'arrêtait au lancement : le journal indiquait un problème de droits sur son dossier, corrigé en changeant son propriétaire.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof"><button data-src="../assets/preuves/zabbix-dashboard.jpg"><img src="../assets/preuves/zabbix-dashboard.jpg" alt="Tableau de bord Zabbix" loading="lazy"></button><figcaption><b>Tableau de bord</b>Disponibilité des hôtes, problèmes en cours et état du serveur Zabbix.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/zabbix-decouverte.jpg"><img src="../assets/preuves/zabbix-decouverte.jpg" alt="Règle de découverte réseau Zabbix" loading="lazy"></button><figcaption><b>Découverte du réseau</b>Règle de découverte sur 172.18.0.0/24 avec les services testés.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/zabbix-snmp-routeur.jpg"><img src="../assets/preuves/zabbix-snmp-routeur.jpg" alt="Trafic du routeur supervisé en SNMP" loading="lazy"></button><figcaption><b>Supervision SNMP</b>Trafic reçu et envoyé sur l'interface eth0 du routeur.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/zabbix-alertes-discord.jpg"><img src="../assets/preuves/zabbix-alertes-discord.jpg" alt="Alertes Zabbix reçues dans Discord" loading="lazy"></button><figcaption><b>Alertes dans Discord</b>Apparition puis résolution automatique d'un problème sur le serveur nginx.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- ANALYSE DE RISQUES -->
+    <div class="panel" role="tabpanel" id="p-risk" aria-labelledby="tab-risk" hidden>
+      <h3 class="sub-h" style="margin-top:0">Analyser les risques et auditer la sécurité d'une entreprise</h3>
+      <p class="lead">Trois études menées en binôme sur des PME fictives, avec chacune un dossier pour la direction, un classeur d'analyse et une restitution orale. Chaque information y est qualifiée : fait établi, déclaration, hypothèse ou information manquante.</p>
+      <div class="risk">
+        <div class="block">
+          <h3>MEHARI · Alsace Formation Numérique</h3>
+          <p class="meta">octobre 2026 · organisme de formation, 45 salariés</p>
+          <p>Diagnostic des services de sécurité (158 questions), sélection de 20 scénarios d'incident regroupés en 8 risques prioritaires, puis plan de 19 actions sur six mois, chiffré en jours de travail et en budget.</p>
+          <div class="chips"><span class="chip">MEHARI 2022</span><span class="chip">Registre des risques</span><span class="chip">RGPD</span></div>
+          <a class="repo" href="https://github.com/AnonymousApexio/AFN-Analyse-Risque-MEHARI" target="_blank" rel="noopener">Voir le dépôt GitHub →</a>
+        </div>
+        <div class="block">
+          <h3>EBIOS RM · Rhénalis SAS</h3>
+          <p class="meta">octobre 2026 · distributeur B2B, plateforme ERP/CRM dans le cloud</p>
+          <p>Les cinq ateliers de la méthode de l'ANSSI : valeurs métier, sources de risque, écosystème, graphes d'attaque et traitement. Résultat : 5 risques retenus et un plan de 19 actions sur douze mois, dont 9 prioritaires.</p>
+          <div class="chips"><span class="chip">EBIOS RM</span><span class="chip">ISO/IEC 27005</span><span class="chip">Graphes d'attaque</span></div>
+          <a class="repo" href="https://github.com/AnonymousApexio/Rhenalis-SAS-Analyse-EBIOS-RM" target="_blank" rel="noopener">Voir le dépôt GitHub →</a>
+        </div>
+        <div class="block">
+          <h3>ISO 27001 et NIST CSF 2.0 · Alsa-Tech</h3>
+          <p class="meta">octobre 2026 · industrie automobile, environnements IT et OT</p>
+          <p>Audit à partir de 16 preuves : constats lus avec l'ISO/IEC 27001:2022, profil de maturité NIST CSF 2.0 (actuel et cible), puis une feuille de route de 5 actions sur douze mois.</p>
+          <div class="chips"><span class="chip">ISO/IEC 27001</span><span class="chip">NIST CSF 2.0</span><span class="chip">Sécurité OT</span></div>
+          <a class="repo" href="https://github.com/AnonymousApexio/Alsa-Tech-Analyse-ISO-27001-NIST-CSF-2.0" target="_blank" rel="noopener">Voir le dépôt GitHub →</a>
+        </div>
+      </div>
+      <div class="comp" style="margin-top:14px">
+        <div class="block">
+          <h3>Ce que j'ai acquis</h3>
+          <p>Je sais appliquer trois référentiels différents à un même besoin : délimiter un périmètre, coter des risques, justifier chaque choix et proposer des mesures proportionnées au budget d'une PME. J'ai aussi appris à présenter des résultats techniques à une direction, en termes de décisions à prendre.</p>
+        </div>
+        <div class="block improve">
+          <h3>Ce que je peux améliorer</h3>
+          <p>Les cas étant fictifs, beaucoup d'informations manquaient et nous avons dû poser de nombreuses hypothèses. Sur un cas réel, je veux m'entraîner à les vérifier en entretien avec les équipes concernées.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof"><button data-src="../assets/preuves/mehari-risques-prioritaires.jpg"><img src="../assets/preuves/mehari-risques-prioritaires.jpg" alt="Huit risques prioritaires de l'analyse MEHARI" loading="lazy"></button><figcaption><b>MEHARI · Risques prioritaires</b>Les 8 risques, leur gravité aujourd'hui et dans six mois.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/mehari-plan-probabilite.jpg"><img src="../assets/preuves/mehari-plan-probabilite.jpg" alt="Effet du plan d'action sur la probabilité des scénarios" loading="lazy"></button><figcaption><b>MEHARI · Effet du plan</b>Répartition des scénarios avant et après les mesures.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/ebios-graphe-attaque.jpg"><img src="../assets/preuves/ebios-graphe-attaque.jpg" alt="Graphe d'attaque EBIOS RM" loading="lazy"></button><figcaption><b>EBIOS RM · Graphe d'attaque</b>Rançongiciel passant par le prestataire d'infogérance.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/ebios-carto-parties-prenantes.jpg"><img src="../assets/preuves/ebios-carto-parties-prenantes.jpg" alt="Cartographie des parties prenantes" loading="lazy"></button><figcaption><b>EBIOS RM · Parties prenantes</b>Niveau de menace de l'écosystème, avant et après mesures.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/ebios-carto-risque.jpg"><img src="../assets/preuves/ebios-carto-risque.jpg" alt="Cartographie du risque initial et résiduel" loading="lazy"></button><figcaption><b>EBIOS RM · Cartographie du risque</b>Risques initiaux et résiduels selon la gravité et la vraisemblance.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/iso-nist-feuille-de-route.jpg"><img src="../assets/preuves/iso-nist-feuille-de-route.jpg" alt="Feuille de route à douze mois" loading="lazy"></button><figcaption><b>ISO 27001 / NIST CSF · Feuille de route</b>Cinq actions prioritaires réparties sur douze mois.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- LORAWAN -->
+    <div class="panel" role="tabpanel" id="p-lora" aria-labelledby="tab-lora" hidden>
+      <h3 class="sub-h" style="margin-top:0">Traçage d'un véhicule par GNSS sur un réseau LoRaWAN privé</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">SAE 5.01 · projet de groupe à quatre · septembre à octobre 2026</p>
+          <p>Un traceur embarqué (FiPy sur carte Pytrack) envoie sa position GNSS en LoRaWAN, d'abord par The Things Network, puis par notre propre serveur ChirpStack hébergé sur un Raspberry Pi avec Mosquitto. Le traceur ne s'active que lorsque le véhicule bouge, et peut être mis en veille à distance.</p>
+          <h3 style="margin-top:18px">Mon rôle : la supervision web</h3>
+          <ul class="list">
+            <li>Flux Node-RED abonnés au broker MQTT, qui décodent les positions reçues.</li>
+            <li>Carte du véhicule et tableau de bord : latitude, longitude, heure de la dernière mise à jour.</li>
+            <li>Bouton d'arrêt qui envoie l'ordre de mise en veille au traceur (liaison descendante).</li>
+            <li>Suivi de l'état des messages descendants, pour vérifier qu'ils sont bien reçus.</li>
+          </ul>
+          <div class="chips"><span class="chip">LoRaWAN</span><span class="chip">ChirpStack</span><span class="chip">MQTT</span><span class="chip">Node-RED</span><span class="chip">MicroPython</span></div>
+          <a class="repo" href="https://github.com/AnonymousApexio/LoraWAN-GPS-Tracker" target="_blank" rel="noopener">Voir le dépôt GitHub →</a>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>J'ai compris toute la chaîne d'un objet connecté, du capteur jusqu'à l'application, dans les deux sens. Le plus délicat était la liaison descendante : en LoRaWAN classe A, le traceur ne peut recevoir un ordre que juste après avoir émis.</p>
+          </div>
+          <div class="block improve">
+            <h3>Travail en équipe</h3>
+            <p>Chacun avait sa partie : l'embarqué, le réseau LoRaWAN, le système et les alertes SMS, et la supervision web pour moi. Ma partie dépendait de toutes les autres, ce qui demandait de se mettre d'accord tôt sur le format des messages.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof"><button data-src="../assets/preuves/lorawan-node-red-flux.jpg"><img src="../assets/preuves/lorawan-node-red-flux.jpg" alt="Flux Node-RED du projet LoRaWAN" loading="lazy"></button><figcaption><b>Flux Node-RED</b>Positions reçues, carte, tableau de bord et ordre d'arrêt.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/lorawan-dashboard.jpg"><img src="../assets/preuves/lorawan-dashboard.jpg" alt="Tableau de bord de suivi du véhicule" loading="lazy"></button><figcaption><b>Tableau de bord</b>Bouton d'arrêt et dernière position du véhicule.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/lorawan-banc.jpg"><img src="../assets/preuves/lorawan-banc.jpg" alt="Banc de test complet du projet LoRaWAN" loading="lazy"></button><figcaption><b>Démonstration finale</b>Traceur, passerelle, Raspberry Pi, ChirpStack et supervision Node-RED.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/lorawan-chirpstack.jpg"><img src="../assets/preuves/lorawan-chirpstack.jpg" alt="Interface ChirpStack" loading="lazy"></button><figcaption><b>Serveur ChirpStack</b>Le serveur LoRaWAN du groupe, qui remplace The Things Network.</figcaption></figure>
+        <figure class="proof"><button data-src="../assets/preuves/lorawan-fipy.jpg"><img src="../assets/preuves/lorawan-fipy.jpg" alt="Modules FiPy et code MicroPython" loading="lazy"></button><figcaption><b>Traceur et passerelle</b>Les deux modules Pycom et leur code MicroPython.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section style="border-top:1px solid var(--line)">
   <div class="wrap">

@@ -210,3 +210,14 @@ a.folder:hover::before{border-color:var(--accent)}
 .page-head h1{font-size:clamp(2rem,5vw,3rem)}
 .page-head .role{margin-top:10px}
 .year-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* Projets de 3e année */
+.meta{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);margin:-6px 0 12px}
+.list{display:grid;gap:7px;padding-left:18px;color:var(--muted);font-size:.9rem}
+.list li{list-style:disc}
+.list li::marker{color:var(--accent)}
+.block .chips{margin-top:14px}
+.repo{display:inline-block;margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.repo:hover{opacity:.8}
+.risk{display:grid;gap:14px}
+@media(min-width:960px){.risk{grid-template-columns:repeat(3,1fr);align-items:start}}

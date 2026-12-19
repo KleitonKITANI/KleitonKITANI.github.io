@@ -9,14 +9,16 @@
     try{localStorage.setItem('theme',next);}catch(e){}
   });
 
-  // Onglets des compétences
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      tabs.forEach(function(o){
-        var on=o===t;
-        o.setAttribute('aria-selected',on);
-        document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
+  // Onglets (chaque groupe d'onglets fonctionne indépendamment)
+  document.querySelectorAll('.tabs').forEach(function(list){
+    var tabs=[].slice.call(list.querySelectorAll('.tab'));
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){
+        tabs.forEach(function(o){
+          var on=o===t;
+          o.setAttribute('aria-selected',on);
+          document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
+        });
       });
     });
   });

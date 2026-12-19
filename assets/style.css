@@ -222,3 +222,4 @@ a.folder:hover::before{border-color:var(--accent)}
 .risk{display:grid;gap:14px}
 @media(min-width:960px){.risk{grid-template-columns:repeat(3,1fr);align-items:start}}
 .proof.full img{object-fit:contain;object-position:center;background:var(--bg)}
+.proof.full button{position:relative;overflow:hidden}.proof.full img{position:absolute;inset:0}

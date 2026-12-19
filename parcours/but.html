@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
     <div class="tabs" role="tablist" aria-label="Projets de 3e année">
       <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision</button>
       <button class="tab" role="tab" id="tab-risk" aria-controls="p-risk" aria-selected="false"><span class="code">GRC</span>Analyse de risques</button>
+      <button class="tab" role="tab" id="tab-audit" aria-controls="p-audit" aria-selected="false"><span class="code">R5.Cyber.10</span>Audit de sécurité</button>
       <button class="tab" role="tab" id="tab-lora" aria-controls="p-lora" aria-selected="false"><span class="code">SAE 5.01</span>LoRaWAN</button>
     </div>
 
@@ -124,6 +125,50 @@
         <figure class="proof"><button data-src="../assets/preuves/ebios-carto-parties-prenantes.jpg"><img src="../assets/preuves/ebios-carto-parties-prenantes.jpg" alt="Cartographie des parties prenantes" loading="lazy"></button><figcaption><b>EBIOS RM · Parties prenantes</b>Niveau de menace de l'écosystème, avant et après mesures.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/ebios-carto-risque.jpg"><img src="../assets/preuves/ebios-carto-risque.jpg" alt="Cartographie du risque initial et résiduel" loading="lazy"></button><figcaption><b>EBIOS RM · Cartographie du risque</b>Risques initiaux et résiduels selon la gravité et la vraisemblance.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/iso-nist-feuille-de-route.jpg"><img src="../assets/preuves/iso-nist-feuille-de-route.jpg" alt="Feuille de route à douze mois" loading="lazy"></button><figcaption><b>ISO 27001 / NIST CSF · Feuille de route</b>Cinq actions prioritaires réparties sur douze mois.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- AUDIT DE SECURITE -->
+    <div class="panel" role="tabpanel" id="p-audit" aria-labelledby="tab-audit" hidden>
+      <h3 class="sub-h" style="margin-top:0">Audit de sécurité : comprendre les attaques pour mieux s'en protéger</h3>
+      <p class="lead">Tous ces travaux ont été réalisés dans des machines virtuelles isolées, coupées du réseau de l'IUT, à des fins d'apprentissage.</p>
+      <div class="comp">
+        <div class="block">
+          <h3>Analyse et décontamination du ver Sasser</h3>
+          <p class="meta">TP malwares · compte rendu individuel · décembre 2026</p>
+          <p>Sur deux machines Windows XP sous VirtualBox, j'ai exécuté un ver sur la première et observé les tentatives de contamination sur la seconde, avec Process Explorer, Filemon, Regmon et Wireshark.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Identification :</strong> le ver est Sasser.B (2004), reconnu par son nom de processus et ses traces.</li>
+            <li><strong>Effets :</strong> copie dans C:\WINDOWS, lancement à chaque démarrage par la clé de registre Run, processeur saturé et redémarrages forcés.</li>
+            <li><strong>Propagation :</strong> scan du port 445, exploitation de la faille LSASS (MS04-011), puis téléchargement du ver par FTP depuis la machine infectée.</li>
+            <li><strong>Décontamination :</strong> isolement du réseau, arrêt des processus, nettoyage du registre et des fichiers, puis correctif et pare-feu pour éviter une nouvelle infection.</li>
+          </ul>
+          <div class="chips"><span class="chip">Process Explorer</span><span class="chip">Wireshark</span><span class="chip">Registre Windows</span><span class="chip">MS04-011</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Tests d'intrusion en laboratoire</h3>
+            <p>Trois TP pour découvrir la démarche d'un test d'intrusion, du point de vue de l'attaquant comme du défenseur :</p>
+            <ul class="list" style="margin-top:10px">
+              <li><strong>Pentest Linux :</strong> reconnaissance, attaque de mots de passe, analyse d'un site web et élévation de privilèges sur une machine prévue pour l'exercice.</li>
+              <li><strong>Windows, Havoc et Sysmon :</strong> journalisation avec Sysmon et détection d'un agent de commande et de contrôle dans les journaux.</li>
+              <li><strong>Kerberoasting :</strong> attaque d'un compte de service Active Directory mal protégé, et les mesures qui l'empêchent.</li>
+            </ul>
+            <div class="chips"><span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Sysmon</span><span class="chip">Active Directory</span><span class="chip">Kerberos</span></div>
+          </div>
+          <div class="block improve">
+            <h3>Ce que j'en retiens</h3>
+            <p>Un ver comme Sasser infecte une machine sans aucune action de l'utilisateur : il suffit d'un système non mis à jour et d'un port exposé. La prévention reste la meilleure protection : mises à jour, filtrage des ports inutiles et isolement immédiat d'une machine infectée.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-vm-infectee.jpg"><img src="../assets/preuves/sasser-vm-infectee.jpg" alt="Machine infectée et machine saine côte à côte" loading="lazy"></button><figcaption><b>Sasser · Banc d'analyse</b>Machine infectée à gauche, machine saine à droite.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-registre-run.jpg"><img src="../assets/preuves/sasser-registre-run.jpg" alt="Clé de registre Run modifiée par le ver" loading="lazy"></button><figcaption><b>Sasser · Persistance</b>avserve2.exe ajouté à la clé Run du registre.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-fichiers-up.jpg"><img src="../assets/preuves/sasser-fichiers-up.jpg" alt="Fichiers _up créés dans system32" loading="lazy"></button><figcaption><b>Sasser · Copies reçues</b>Fichiers _up.exe créés à chaque contamination.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-lsass-cmd-ftp.jpg"><img src="../assets/preuves/sasser-lsass-cmd-ftp.jpg" alt="Arbre de processus lsass, cmd et ftp" loading="lazy"></button><figcaption><b>Sasser · Exploitation de la faille</b>lsass.exe lance cmd.exe puis ftp.exe.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-wireshark-445.jpg"><img src="../assets/preuves/sasser-wireshark-445.jpg" alt="Capture Wireshark du scan du port 445" loading="lazy"></button><figcaption><b>Sasser · Scan réseau</b>Rafale de paquets SYN vers le port 445 dans Wireshark.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/sasser-connexions-syn.jpg"><img src="../assets/preuves/sasser-connexions-syn.jpg" alt="Connexions ouvertes par le ver" loading="lazy"></button><figcaption><b>Sasser · Connexions</b>Des centaines de connexions en attente vers le port 445.</figcaption></figure>
       </div>
     </div>
 

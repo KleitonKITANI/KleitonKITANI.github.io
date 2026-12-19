@@ -140,9 +140,9 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin:6px 0 28px;li
 .proof figcaption{padding:12px 14px;font-size:.85rem;color:var(--muted)}
 .proof figcaption b{display:block;color:var(--ink);font-size:.88rem;margin-bottom:2px}
 .proof figcaption a{color:var(--accent)}
-dialog{border:none;padding:0;background:transparent;max-width:min(1200px,94vw)}
+dialog{border:none;padding:0;background:transparent;margin:auto;max-width:min(1400px,94vw);max-height:94vh;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.8)}
-dialog img{max-height:80vh;width:auto;margin:0 auto;border-radius:8px}
+dialog img{display:block;max-height:80vh;max-width:100%;width:auto;height:auto;margin:0 auto;border-radius:8px}
 dialog p{color:#e6e9ee;font-size:.9rem;text-align:center;margin-top:10px}
 dialog .close{position:fixed;top:14px;right:16px;font:inherit;font-size:1.4rem;width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:#fff;color:#14181f}
 
@@ -221,3 +221,4 @@ a.folder:hover::before{border-color:var(--accent)}
 .repo:hover{opacity:.8}
 .risk{display:grid;gap:14px}
 @media(min-width:960px){.risk{grid-template-columns:repeat(3,1fr);align-items:start}}
+.proof.full img{object-fit:contain;object-position:center;background:var(--bg)}

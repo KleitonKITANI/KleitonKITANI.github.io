@@ -35,10 +35,11 @@
   <div class="wrap">
     <div class="year-h"><p class="label">HFU Furtwangen · 2024-2025</p></div>
     <h2>Projets et travaux pratiques</h2>
-    <p class="lead">Une sélection de mes rendus : un projet de groupe et les travaux pratiques des modules de réseau, de sécurité et d'intelligence artificielle.</p>
+    <p class="lead">Une sélection de mes rendus : deux projets de groupe et les travaux pratiques des modules de réseau, de sécurité et d'intelligence artificielle.</p>
 
     <div class="tabs" role="tablist" aria-label="Travaux réalisés en Allemagne">
       <button class="tab" role="tab" id="tab-green" aria-controls="p-green" aria-selected="true"><span class="code">Projet</span>Green Coding</button>
+      <button class="tab" role="tab" id="tab-fc" aria-controls="p-fc" aria-selected="false"><span class="code">Projet</span>KI-Faktencheck</button>
       <button class="tab" role="tab" id="tab-ns" aria-controls="p-ns" aria-selected="false"><span class="code">Netzwerksicherheit</span>Sécurité réseau</button>
       <button class="tab" role="tab" id="tab-nm" aria-controls="p-nm" aria-selected="false"><span class="code">Netzwerkmanagement</span>Administration réseau</button>
       <button class="tab" role="tab" id="tab-ki" aria-controls="p-ki" aria-selected="false"><span class="code">KI für Cyber</span>IA et cybersécurité</button>
@@ -74,6 +75,34 @@
         <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-poster.jpg"><img src="../assets/preuves/de-greencoding-poster.jpg" alt="Poster du projet Green Coding" loading="lazy"></button><figcaption><b>Poster du projet</b>Démarche en trois étapes : mesurer, optimiser, valider.</figcaption></figure>
         <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-energie.jpg"><img src="../assets/preuves/de-greencoding-energie.jpg" alt="Durée, énergie et émissions mesurées avec CodeCarbon" loading="lazy"></button><figcaption><b>Mesures CodeCarbon</b>Durée, énergie consommée et émissions : code optimisé contre code non optimisé.</figcaption></figure>
         <figure class="proof full"><button data-src="../assets/preuves/de-greencoding-code.jpg"><img src="../assets/preuves/de-greencoding-code.jpg" alt="Script de mesure du code vert et non vert" loading="lazy"></button><figcaption><b>Script de mesure</b>Les deux versions du calcul, mesurées avec CodeCarbon.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- KI-FAKTENCHECK -->
+    <div class="panel" role="tabpanel" id="p-fc" aria-labelledby="tab-fc" hidden>
+      <h3 class="sub-h" style="margin-top:0">KI-Faktencheck : vérifier des affirmations des réseaux sociaux avec l'IA</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Projet de semestre · travail de groupe · semestre d'été 2025</p>
+          <p>L'objectif était de construire une IA capable de dire si une affirmation trouvée sur les réseaux sociaux est vraie, fausse ou incertaine, en s'appuyant sur des sources fiables. Nous sommes partis d'un moteur de recherche open source basé sur l'IA (Sensei Search, avec SearXNG), que nous avons adapté à la vérification des faits.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Cadrage :</strong> planning sur seize semaines et définition des indicateurs de réussite, notamment le taux de bonnes réponses.</li>
+            <li><strong>Sources :</strong> classement des sources par niveau de confiance (organismes publics, médias, sites de vérification).</li>
+            <li><strong>Évaluation :</strong> jeu de test d'affirmations vraies et fausses, et script d'évaluation des réponses de l'IA avec la bibliothèque DeepEval.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">LLM</span><span class="chip">DeepEval</span><span class="chip">SearXNG</span><span class="chip">Docker</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Avant de juger une IA, il faut définir ce qu'est une bonne réponse et construire un jeu de test. Sans cela, impossible de savoir si une modification améliore ou dégrade les résultats.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/de-faktencheck-gantt.jpg"><img src="../assets/preuves/de-faktencheck-gantt.jpg" alt="Diagramme de Gantt du projet KI-Faktencheck" loading="lazy"></button><figcaption><b>Planning du projet</b>Diagramme de Gantt sur seize semaines, d'avril à juillet.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/de-faktencheck-plan.jpg"><img src="../assets/preuves/de-faktencheck-plan.jpg" alt="Plan des tâches du projet" loading="lazy"></button><figcaption><b>Découpage des tâches</b>Des recherches initiales jusqu'aux tests et à la documentation.</figcaption></figure>
       </div>
     </div>
 

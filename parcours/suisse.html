@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Études en Suisse – Kleiton Kitani</title>
+<meta name="description" content="Études d'informatique de Kleiton Kitani à la FHNW (Suisse) en 2025-2026 : plateforme multi-cloud, DNS et messagerie sécurisés, analyse d'exposition, administration système, réseau multisite, machine learning et gouvernance IT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../index.html" class="logo">~/kleiton<span>.kitani</span></a>
+    <div class="links">
+      <a href="../index.html#parcours">← Parcours</a>
+      <a href="../index.html#contact">Contact</a>
+      <button id="theme" aria-label="Changer de thème">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">Accueil</a> / <a href="../index.html#parcours">Parcours</a> / Suisse</p>
+    <h1>Études d'informatique en Suisse</h1>
+    <p class="role">FHNW, Haute école spécialisée du Nord-Ouest de la Suisse (Windisch) · informatique · semestre d'automne 2025 et semestre de printemps 2026. Cours <strong>en allemand et en anglais</strong>. Modules suivis, sans diplôme obtenu.</p>
+  </div>
+</header>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="year-h"><p class="label">FHNW Windisch · 2025-2026</p></div>
+    <h2>Projets et travaux pratiques</h2>
+    <p class="lead">Une sélection de mes rendus, du cloud à la gouvernance, en passant par la sécurité des services et le machine learning.</p>
+
+    <div class="tabs" role="tablist" aria-label="Travaux réalisés en Suisse">
+      <button class="tab" role="tab" id="tab-wosm" aria-controls="p-wosm" aria-selected="true"><span class="code">WOSM</span>Plateforme multi-cloud</button>
+      <button class="tab" role="tab" id="tab-dns" aria-controls="p-dns" aria-selected="false"><span class="code">cysL</span>DNS et messagerie</button>
+      <button class="tab" role="tab" id="tab-expo" aria-controls="p-expo" aria-selected="false"><span class="code">cysL</span>Analyse d'exposition</button>
+      <button class="tab" role="tab" id="tab-sysad" aria-controls="p-sysad" aria-selected="false"><span class="code">sysad</span>Administration système</button>
+      <button class="tab" role="tab" id="tab-netsi" aria-controls="p-netsi" aria-selected="false"><span class="code">netsi</span>Réseau multisite</button>
+      <button class="tab" role="tab" id="tab-ml" aria-controls="p-ml" aria-selected="false"><span class="code">ML</span>Machine learning</button>
+      <button class="tab" role="tab" id="tab-gov" aria-controls="p-gov" aria-selected="false"><span class="code">ITFS · ITSM</span>Gouvernance IT</button>
+    </div>
+
+    <!-- WOSM -->
+    <div class="panel" role="tabpanel" id="p-wosm" aria-labelledby="tab-wosm">
+      <h3 class="sub-h" style="margin-top:0">Une plateforme répartie sur trois clouds, reliés par notre propre VPN</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Module WOSM · groupe de trois · printemps 2026 · trois parties successives</p>
+          <p>Nous avons construit une plateforme d'hébergement répartie sur trois sites : AWS, Azure et Switch Engines (le cloud OpenStack des hautes écoles suisses). Chaque partie s'appuie sur la précédente.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Réseau :</strong> VPN WireGuard en maillage complet entre les sites, routage dynamique OSPF (FRR) et pare-feu nftables sur chaque passerelle (tout est refusé par défaut, seuls les flux nécessaires sont autorisés). Chaque site est découpé en zones : administration, applications, données et DMZ.</li>
+            <li><strong>Tolérance aux pannes :</strong> lorsqu'un tunnel tombe, le trafic passe automatiquement par un autre site. Lors de notre test, la bascule a pris environ une seconde, sans perte de paquets.</li>
+            <li><strong>Sécurité :</strong> rotation automatique des clés WireGuard avec Ansible, avec sauvegarde et retour arrière possibles.</li>
+            <li><strong>Infrastructure :</strong> machines créées avec OpenTofu et configurées avec Ansible, un cluster Kubernetes léger (k3s) par site.</li>
+            <li><strong>Supervision :</strong> Prometheus, Loki et Grafana sur chaque site, avec un tableau de bord central et des alertes, y compris sur l'état des tunnels et du routage.</li>
+            <li><strong>Déploiement :</strong> plateforme GitOps avec ArgoCD et des modèles Helm, pour que les développeurs déploient une application et sa base de données sans connaître l'infrastructure.</li>
+          </ul>
+          <div class="chips"><span class="chip">WireGuard</span><span class="chip">OSPF / FRR</span><span class="chip">nftables</span><span class="chip">Ansible</span><span class="chip">OpenTofu</span><span class="chip">k3s</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ArgoCD</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Concevoir un réseau entre des clouds qui fonctionnent chacun différemment, et tout décrire dans des fichiers de configuration pour pouvoir reconstruire la plateforme à l'identique. Chaque choix technique est justifié dans notre documentation.</p>
+          </div>
+          <div class="block improve">
+            <h3>Limites identifiées</h3>
+            <p>Une seule passerelle par site : si elle tombe, le site est isolé. Nous avons documenté cette limite et la solution envisagée (deux passerelles avec bascule automatique).</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/ch-wosm-full-mesh.jpg"><img src="../assets/preuves/ch-wosm-full-mesh.jpg" alt="Maillage VPN complet entre les sites" loading="lazy"></button><figcaption><b>Maillage VPN</b>Plans d'adressage des sites et tunnels WireGuard entre chaque paire de sites.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-wosm-ospf.jpg"><img src="../assets/preuves/ch-wosm-ospf.jpg" alt="Routage OSPF entre les sites" loading="lazy"></button><figcaption><b>Routage OSPF</b>Chaque site apprend automatiquement les réseaux des autres.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-wosm-failover.jpg"><img src="../assets/preuves/ch-wosm-failover.jpg" alt="Bascule lors de la panne d'un tunnel" loading="lazy"></button><figcaption><b>Tolérance aux pannes</b>Le trafic contourne un tunnel coupé en passant par un autre site.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-wosm-rotation-cles.jpg"><img src="../assets/preuves/ch-wosm-rotation-cles.jpg" alt="Rotation automatique des clés WireGuard" loading="lazy"></button><figcaption><b>Rotation des clés</b>Renouvellement automatique des clés WireGuard avec Ansible.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-wosm-architecture.jpg"><img src="../assets/preuves/ch-wosm-architecture.jpg" alt="Architecture de l'infrastructure" loading="lazy"></button><figcaption><b>Architecture de la partie 2</b>Clusters, supervision et tableau de bord central.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- DNS ET MESSAGERIE -->
+    <div class="panel" role="tabpanel" id="p-dns" aria-labelledby="tab-dns" hidden>
+      <h3 class="sub-h" style="margin-top:0">Un serveur de messagerie sécurisé, du DNS jusqu'au filtrage du spam</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Cybersecurity Lab · tâche 2 · rapport individuel en allemand · décembre 2025</p>
+          <p>Sur une machine Debian, j'ai mis en place un domaine et son serveur de messagerie, puis tous les mécanismes qui empêchent l'usurpation d'adresse et le spam.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>DNS :</strong> serveur BIND9 avec zone directe et inverse, enregistrement MX pour la messagerie.</li>
+            <li><strong>DNSSEC :</strong> signature de la zone, pour que les réponses DNS ne puissent pas être falsifiées.</li>
+            <li><strong>Messagerie :</strong> serveur Postfix limité aux utilisateurs authentifiés, pour qu'il ne serve pas de relais aux spammeurs.</li>
+            <li><strong>Anti-usurpation :</strong> SPF (serveurs autorisés à envoyer), DKIM (signature de chaque message) et DMARC (politique à appliquer en cas d'échec).</li>
+            <li><strong>Filtrage :</strong> SpamAssassin et antivirus ClamAV.</li>
+          </ul>
+          <div class="chips"><span class="chip">BIND9</span><span class="chip">DNSSEC</span><span class="chip">Postfix</span><span class="chip">SPF</span><span class="chip">DKIM</span><span class="chip">DMARC</span><span class="chip">SpamAssassin</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>La sécurité de la messagerie repose sur le DNS : SPF, DKIM et DMARC sont tous publiés dans la zone. Comprendre ce lien permet de diagnostiquer pourquoi un message est rejeté ou finit en spam.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/ch-dns-mx.jpg"><img src="../assets/preuves/ch-dns-mx.jpg" alt="Test de l'enregistrement MX avec dig" loading="lazy"></button><figcaption><b>DNS</b>Enregistrement MX du domaine vérifié avec dig.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-dns-spf-dmarc.jpg"><img src="../assets/preuves/ch-dns-spf-dmarc.jpg" alt="Enregistrements SPF et DMARC" loading="lazy"></button><figcaption><b>SPF et DMARC</b>Politiques publiées dans la zone DNS.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-dns-dkim-test.jpg"><img src="../assets/preuves/ch-dns-dkim-test.jpg" alt="Vérification de la clé DKIM" loading="lazy"></button><figcaption><b>Clé DKIM</b>La clé publiée dans le DNS est validée.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-dns-dkim-signature.jpg"><img src="../assets/preuves/ch-dns-dkim-signature.jpg" alt="Messages signés avec DKIM" loading="lazy"></button><figcaption><b>Messages signés</b>Chaque message envoyé porte une signature DKIM.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- ANALYSE D'EXPOSITION -->
+    <div class="panel" role="tabpanel" id="p-expo" aria-labelledby="tab-expo" hidden>
+      <h3 class="sub-h" style="margin-top:0">Mesurer l'exposition sur Internet des infrastructures suisses</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Cybersecurity Lab · tâche 1 · rapport en anglais · automne 2025</p>
+          <p>Beaucoup d'organisations laissent des services accessibles sur Internet sans le savoir. L'objectif : repérer ces machines en Suisse et estimer leur niveau d'exposition, uniquement à partir de données publiques, sans aucun scan direct.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Collecte :</strong> script Python interrogeant Shodan et Censys sur des réseaux d'opérateurs suisses (ports ouverts, certificats, en-têtes des serveurs).</li>
+            <li><strong>Classification :</strong> une forêt aléatoire (Random Forest) reconnaît le type de machine (serveur web, serveur de messagerie, objet connecté…).</li>
+            <li><strong>Anomalies :</strong> regroupement des machines semblables (KMeans) et détection des cas inhabituels (Isolation Forest), qui peuvent signaler une mauvaise configuration.</li>
+            <li><strong>Score d'exposition :</strong> indicateur basé sur les services sensibles ouverts, le chiffrement et l'état des certificats.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Shodan</span><span class="chip">Censys</span><span class="chip">scikit-learn</span><span class="chip">OSINT</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Voir son infrastructure comme un attaquant la voit, et transformer des milliers de résultats bruts en quelques machines prioritaires à vérifier.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/ch-exposition-matrice.jpg"><img src="../assets/preuves/ch-exposition-matrice.jpg" alt="Matrice de confusion de la classification" loading="lazy"></button><figcaption><b>Classification</b>Matrice de confusion par type de machine.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-exposition-features.jpg"><img src="../assets/preuves/ch-exposition-features.jpg" alt="Caractéristiques les plus importantes" loading="lazy"></button><figcaption><b>Critères décisifs</b>Les caractéristiques qui pèsent le plus dans la classification.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-exposition-kmeans.jpg"><img src="../assets/preuves/ch-exposition-kmeans.jpg" alt="Groupes de machines obtenus avec KMeans" loading="lazy"></button><figcaption><b>Regroupement</b>Machines regroupées selon leur profil d'exposition.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-exposition-isolation.jpg"><img src="../assets/preuves/ch-exposition-isolation.jpg" alt="Scores d'anomalie Isolation Forest" loading="lazy"></button><figcaption><b>Anomalies</b>Répartition des scores d'anomalie.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- SYSAD -->
+    <div class="panel" role="tabpanel" id="p-sysad" aria-labelledby="tab-sysad" hidden>
+      <h3 class="sub-h" style="margin-top:0">Administration système : un service complet sur un serveur cloud</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet d'examen</h3>
+          <p class="meta">Module sysad · automne 2025 · rapports en allemand · examen oral</p>
+          <p>Tout au long du semestre, j'ai construit pas à pas un serveur Debian sur Switch Engines, jusqu'au projet final : héberger le service Git Gitea avec sa supervision et ses sauvegardes.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Accès et sécurité :</strong> connexion SSH par clé, comptes utilisateurs et droits, groupes de sécurité du cloud (filtrage des ports).</li>
+            <li><strong>Web :</strong> nginx, puis HTTPS avec un certificat Let's Encrypt (Certbot) renouvelé automatiquement par systemd.</li>
+            <li><strong>Services :</strong> base de données MariaDB, Docker et Docker Compose, puis Gitea.</li>
+            <li><strong>Supervision :</strong> pile Prometheus et Grafana.</li>
+            <li><strong>Traçabilité :</strong> historique des modifications de la configuration du système avec etckeeper.</li>
+          </ul>
+          <div class="chips"><span class="chip">Debian</span><span class="chip">Switch Engines</span><span class="chip">nginx</span><span class="chip">Let's Encrypt</span><span class="chip">MariaDB</span><span class="chip">Docker</span><span class="chip">Gitea</span><span class="chip">Prometheus</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Les bases solides de l'administration Linux, et l'habitude de documenter chaque étape pour pouvoir l'expliquer et la refaire : c'était justement l'exercice demandé à l'oral.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETSI -->
+    <div class="panel" role="tabpanel" id="p-netsi" aria-labelledby="tab-netsi" hidden>
+      <h3 class="sub-h" style="margin-top:0">Réseau d'entreprise multisite segmenté et chiffré</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le projet</h3>
+          <p class="meta">Module netsi (sécurité réseau) · automne 2025 · documentation rédigée par moi</p>
+          <p>Conception et documentation du réseau de deux sites d'une entreprise, reliés à travers un réseau étendu.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Segmentation :</strong> quatre VLAN par site (administration, employés, visiteurs, serveurs), routés par des sous-interfaces 802.1Q.</li>
+            <li><strong>Filtrage :</strong> listes de contrôle d'accès entre les VLAN. Les visiteurs sont isolés, et seuls les employés peuvent joindre les serveurs.</li>
+            <li><strong>Liaison entre sites :</strong> tunnel VPN IPsec chiffrant tout le trafic entre les deux sites.</li>
+          </ul>
+          <div class="chips"><span class="chip">VLAN</span><span class="chip">802.1Q</span><span class="chip">ACL</span><span class="chip">IPsec</span><span class="chip">Cisco</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>Partir des besoins de sécurité (qui doit accéder à quoi) pour en déduire le plan d'adressage, les VLAN et les règles de filtrage, puis justifier chaque règle par écrit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MACHINE LEARNING -->
+    <div class="panel" role="tabpanel" id="p-ml" aria-labelledby="tab-ml" hidden>
+      <h3 class="sub-h" style="margin-top:0">Machine learning : des modèles programmés et évalués de bout en bout</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Le module</h3>
+          <p class="meta">Module ML · printemps 2026 · trois exercices notés, en individuel · notebooks Jupyter</p>
+          <ul class="list">
+            <li><strong>Régression :</strong> prédiction du prix de motos d'occasion. Exploration des données, régression Ridge, comparaison de trois variantes de descente de gradient avec la solution exacte, puis choix du meilleur modèle.</li>
+            <li><strong>Classification :</strong> prédiction de la qualité de vins. Régression logistique, k plus proches voisins, et un <strong>réseau de neurones programmé moi-même</strong> (propagation avant et rétropropagation).</li>
+            <li><strong>Évaluation :</strong> régularisation, standardisation, sélection de modèle et métriques de classification (exercice chronométré).</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">Jupyter</span><span class="chip">Docker</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Certificats en ligne</h3>
+            <p><strong>Machine Learning Specialization</strong> (DeepLearning.AI et Stanford Online, 3 cours, mai 2026) et <strong>Elements of AI</strong> (Université d'Helsinki, 2 ECTS, décembre 2025).</p>
+            <p style="margin-top:10px"><a class="repo" href="https://learn.deeplearning.ai/certificates/b6ce13a7-93a9-4ce3-bca1-9ba3530274fc" target="_blank" rel="noopener">Vérifier le certificat DeepLearning.AI →</a><br><a class="repo" href="https://certificates.mooc.fi/validate/fc3puu74i1k" target="_blank" rel="noopener">Vérifier le certificat Elements of AI →</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/ch-ml-regularisation.jpg"><img src="../assets/preuves/ch-ml-regularisation.jpg" alt="Effet de la régularisation sur la complexité du modèle" loading="lazy"></button><figcaption><b>Régularisation</b>Effet de la régularisation sur la complexité du modèle.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-ml-learning-curve.jpg"><img src="../assets/preuves/ch-ml-learning-curve.jpg" alt="Courbe d'apprentissage du meilleur modèle" loading="lazy"></button><figcaption><b>Courbe d'apprentissage</b>Erreur selon la quantité de données d'entraînement.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-ml-mlp.jpg"><img src="../assets/preuves/ch-ml-mlp.jpg" alt="Zones de décision du réseau de neurones" loading="lazy"></button><figcaption><b>Réseau de neurones</b>Zones de décision apprises par mon réseau.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-ml-knn.jpg"><img src="../assets/preuves/ch-ml-knn.jpg" alt="Matrice de confusion des k plus proches voisins" loading="lazy"></button><figcaption><b>k plus proches voisins</b>Résultat sur les données de test.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-certificat-ml-deeplearningai.jpg"><img src="../assets/preuves/ch-certificat-ml-deeplearningai.jpg" alt="Certificat Machine Learning Specialization" loading="lazy"></button><figcaption><b>Certificat DeepLearning.AI</b>Machine Learning Specialization, mai 2026.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/ch-certificat-elements-of-ai.jpg"><img src="../assets/preuves/ch-certificat-elements-of-ai.jpg" alt="Certificat Elements of AI" loading="lazy"></button><figcaption><b>Certificat Elements of AI</b>Université d'Helsinki, décembre 2025.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- GOUVERNANCE IT -->
+    <div class="panel" role="tabpanel" id="p-gov" aria-labelledby="tab-gov" hidden>
+      <h3 class="sub-h" style="margin-top:0">Gouvernance IT : référentiels, réglementation et gestion des services</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Étude de cas : SwissMobility AG</h3>
+          <p class="meta">Module ITFS (normes et référentiels IT) · en binôme avec Silvan Gerber · juin 2026 · rapport en allemand</p>
+          <p>Pour une entreprise fictive de mobilité basée à Berne, nous avons analysé ce que les règlements européens imposent à une entreprise suisse.</p>
+          <ul class="list" style="margin-top:12px">
+            <li><strong>Champ d'application :</strong> dans quels cas le règlement européen sur l'IA (AI Act) et le Digital Services Act s'appliquent malgré le siège en Suisse.</li>
+            <li><strong>Classification :</strong> niveau de risque de chacun des systèmes d'IA de l'entreprise.</li>
+            <li><strong>Incidents :</strong> analyse de trois incidents et des obligations qui en découlent.</li>
+            <li><strong>Plan d'actions</strong> et recommandation adaptée au contexte suisse.</li>
+          </ul>
+          <div class="chips"><span class="chip">AI Act</span><span class="chip">Digital Services Act</span><span class="chip">Conformité</span><span class="chip">Analyse de risques</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Gestion des services IT (ITSM)</h3>
+            <p>Module suivi à l'automne 2025 : gestion des incidents, des problèmes et des changements, inventaire des équipements (CMDB), disponibilité et indicateurs de performance, continuité d'activité et gestion de la sécurité.</p>
+          </div>
+          <div class="block">
+            <h3>Ce que j'ai acquis</h3>
+            <p>La sécurité ne se limite pas à la technique : il faut aussi savoir quelles règles s'appliquent, qui en est responsable et comment organiser l'exploitation pour qu'un incident soit traité correctement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="mono">hébergé sur GitHub Pages</span></div>
+</footer>
+
+<dialog id="zoom" aria-label="Agrandissement de la preuve">
+  <button class="close" aria-label="Fermer">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../assets/site.js?v=2"></script>
+</body>
+</html>

@@ -41,6 +41,7 @@
       <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision</button>
       <button class="tab" role="tab" id="tab-risk" aria-controls="p-risk" aria-selected="false"><span class="code">GRC</span>Analyse de risques</button>
       <button class="tab" role="tab" id="tab-audit" aria-controls="p-audit" aria-selected="false"><span class="code">R5.Cyber.10</span>Audit de sécurité</button>
+      <button class="tab" role="tab" id="tab-net" aria-controls="p-net" aria-selected="false"><span class="code">FW · R5.01</span>Pare-feu et Wi-Fi</button>
       <button class="tab" role="tab" id="tab-lora" aria-controls="p-lora" aria-selected="false"><span class="code">SAE 5.01</span>LoRaWAN</button>
     </div>
 
@@ -169,6 +170,52 @@
         <figure class="proof full"><button data-src="../assets/preuves/sasser-lsass-cmd-ftp.jpg"><img src="../assets/preuves/sasser-lsass-cmd-ftp.jpg" alt="Arbre de processus lsass, cmd et ftp" loading="lazy"></button><figcaption><b>Sasser · Exploitation de la faille</b>lsass.exe lance cmd.exe puis ftp.exe.</figcaption></figure>
         <figure class="proof full"><button data-src="../assets/preuves/sasser-wireshark-445.jpg"><img src="../assets/preuves/sasser-wireshark-445.jpg" alt="Capture Wireshark du scan du port 445" loading="lazy"></button><figcaption><b>Sasser · Scan réseau</b>Rafale de paquets SYN vers le port 445 dans Wireshark.</figcaption></figure>
         <figure class="proof full"><button data-src="../assets/preuves/sasser-connexions-syn.jpg"><img src="../assets/preuves/sasser-connexions-syn.jpg" alt="Connexions ouvertes par le ver" loading="lazy"></button><figcaption><b>Sasser · Connexions</b>Des centaines de connexions en attente vers le port 445.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- PARE-FEU ET WI-FI -->
+    <div class="panel" role="tabpanel" id="p-net" aria-labelledby="tab-net" hidden>
+      <h3 class="sub-h" style="margin-top:0">Sécuriser le réseau : pare-feu Stormshield et Wi-Fi d'entreprise</h3>
+      <div class="comp">
+        <div class="block">
+          <h3>Pare-feu Stormshield</h3>
+          <p class="meta">TP sur un pare-feu SN310 · novembre 2026 · exercices du programme CSNA</p>
+          <p>Sur un vrai pare-feu Stormshield, j'ai construit pas à pas la configuration de sécurité d'une entreprise fictive, avec un réseau interne, une zone démilitarisée (DMZ) et un accès à Internet.</p>
+          <ul class="list" style="margin-top:12px">
+            <li>Prise en main, journaux et sauvegarde de la configuration.</li>
+            <li>Objets réseau, routage statique et translation d'adresses (NAT).</li>
+            <li>Politique de filtrage : flux vers le pare-feu, entre réseaux internes et vers Internet.</li>
+            <li>Filtrage du contenu web : catégories d'URL et filtrage HTTPS.</li>
+            <li>Authentification des utilisateurs et comptes administrateurs aux droits limités.</li>
+          </ul>
+          <div class="chips"><span class="chip">Stormshield SNS</span><span class="chip">Filtrage et NAT</span><span class="chip">Filtrage URL</span><span class="chip">DMZ</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Wi-Fi avancé (R5.01)</h3>
+            <p class="meta">TP · décembre 2026</p>
+            <p>Configuration et sécurisation d'un point d'accès Cisco Aironet, en ligne de commande et par l'interface web :</p>
+            <ul class="list" style="margin-top:10px">
+              <li>Accès d'administration sécurisé : nouvel utilisateur, compte par défaut désactivé, SSH à la place de Telnet.</li>
+              <li>Comparaison des modes de sécurité : ouvert, WEP, WPA-PSK et filtrage MAC.</li>
+              <li>Authentification des utilisateurs par un serveur RADIUS.</li>
+              <li>Restrictions d'accès par listes de contrôle (ACL), y compris par plage horaire.</li>
+              <li>Mise en œuvre côté clients GNU/Linux et Windows.</li>
+            </ul>
+            <div class="chips"><span class="chip">Cisco Aironet</span><span class="chip">WPA</span><span class="chip">RADIUS</span><span class="chip">ACL</span></div>
+          </div>
+          <div class="block improve">
+            <h3>Ce que j'en retiens</h3>
+            <p>Un pare-feu ne protège que si ses règles sont pensées une à une : qui peut joindre quoi, sur quel port, et pourquoi. Sur le Wi-Fi, un mot de passe partagé ne suffit pas en entreprise : l'authentification individuelle par RADIUS permet de savoir qui se connecte et de retirer un accès sans changer la clé de tout le monde.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/stormshield-filtrage-nat.jpg"><img src="../assets/preuves/stormshield-filtrage-nat.jpg" alt="Politique de filtrage Stormshield" loading="lazy"></button><figcaption><b>Stormshield · Politique de filtrage</b>Règles vers le pare-feu, entre réseaux internes et vers Internet.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/stormshield-filtrage-url.jpg"><img src="../assets/preuves/stormshield-filtrage-url.jpg" alt="Filtrage URL Stormshield" loading="lazy"></button><figcaption><b>Stormshield · Filtrage URL</b>Sites autorisés, sites interdits et catégories bloquées.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/stormshield-url-sites-interdits.jpg"><img src="../assets/preuves/stormshield-url-sites-interdits.jpg" alt="Catégorie d'URL sites interdits" loading="lazy"></button><figcaption><b>Stormshield · Catégories d'URL</b>Groupe personnalisé de sites interdits.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/stormshield-filtrage-ssl.jpg"><img src="../assets/preuves/stormshield-filtrage-ssl.jpg" alt="Filtrage SSL Stormshield" loading="lazy"></button><figcaption><b>Stormshield · Filtrage HTTPS</b>Les mêmes règles appliquées au trafic chiffré, sans déchiffrement.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/stormshield-droits-admin.jpg"><img src="../assets/preuves/stormshield-droits-admin.jpg" alt="Droits d'un administrateur en lecture seule" loading="lazy"></button><figcaption><b>Stormshield · Droits d'administration</b>Un administrateur aux droits limités.</figcaption></figure>
       </div>
     </div>
 

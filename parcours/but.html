@@ -40,6 +40,7 @@
     <div class="tabs" role="tablist" aria-label="Projets de 3e année">
       <button class="tab" role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="true"><span class="code">R5.02</span>Supervision</button>
       <button class="tab" role="tab" id="tab-risk" aria-controls="p-risk" aria-selected="false"><span class="code">GRC</span>Analyse de risques</button>
+      <button class="tab" role="tab" id="tab-ad" aria-controls="p-ad" aria-selected="false"><span class="code">AD</span>Sécurité Active Directory</button>
       <button class="tab" role="tab" id="tab-audit" aria-controls="p-audit" aria-selected="false"><span class="code">R5.Cyber.10</span>Audit de sécurité</button>
       <button class="tab" role="tab" id="tab-net" aria-controls="p-net" aria-selected="false"><span class="code">FW · R5.01</span>Pare-feu et Wi-Fi</button>
       <button class="tab" role="tab" id="tab-lora" aria-controls="p-lora" aria-selected="false"><span class="code">SAE 5.01</span>LoRaWAN</button>
@@ -126,6 +127,40 @@
         <figure class="proof"><button data-src="../assets/preuves/ebios-carto-parties-prenantes.jpg"><img src="../assets/preuves/ebios-carto-parties-prenantes.jpg" alt="Cartographie des parties prenantes" loading="lazy"></button><figcaption><b>EBIOS RM · Parties prenantes</b>Niveau de menace de l'écosystème, avant et après mesures.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/ebios-carto-risque.jpg"><img src="../assets/preuves/ebios-carto-risque.jpg" alt="Cartographie du risque initial et résiduel" loading="lazy"></button><figcaption><b>EBIOS RM · Cartographie du risque</b>Risques initiaux et résiduels selon la gravité et la vraisemblance.</figcaption></figure>
         <figure class="proof"><button data-src="../assets/preuves/iso-nist-feuille-de-route.jpg"><img src="../assets/preuves/iso-nist-feuille-de-route.jpg" alt="Feuille de route à douze mois" loading="lazy"></button><figcaption><b>ISO 27001 / NIST CSF · Feuille de route</b>Cinq actions prioritaires réparties sur douze mois.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- SECURITE ACTIVE DIRECTORY -->
+    <div class="panel" role="tabpanel" id="p-ad" aria-labelledby="tab-ad" hidden>
+      <h3 class="sub-h" style="margin-top:0">Auditer, durcir et surveiller un annuaire Active Directory</h3>
+      <p class="lead">Formation « Sécurité opérationnelle des infrastructures systèmes » (35 h, fin novembre à début décembre 2026). Dans le rôle d'administrateur système de LOGIRHIN, une entreprise fictive de 180 salariés, j'ai repris en main un annuaire qui avait « vécu » sans gouvernance, sur un laboratoire de trois machines : contrôleur de domaine, serveur de fichiers et poste Windows 11.</p>
+      <div class="comp">
+        <div class="block">
+          <h3>Ce que j'ai fait</h3>
+          <ul class="list">
+            <li><strong>Audit de l'annuaire</strong> avec PingCastle, Purple Knight et Specops Password Auditor, chaque constat étant prouvé en PowerShell. Rapport pour la direction : mots de passe d'administration lisibles par tous, comptes de service trop privilégiés, salariés partis encore actifs, 95 % des comptes partageant le même mot de passe.</li>
+            <li><strong>Durcissement et modèle d'administration par tiers</strong> avec HardenAD : comptes séparés pour le contrôleur de domaine, les serveurs et les postes, groupe Protected Users, nettoyage des groupes à privilèges. Chaque correction est vérifiée, puis l'audit est relancé.</li>
+            <li><strong>Investigation d'un incident</strong> : configuration de l'audit Windows, de Sysmon et des journaux PowerShell, puis reconstitution d'une intrusion simulée sur le poste, à la main, avec un script PowerShell de chronologie que j'ai écrit, et avec Hayabusa. Rapport d'incident avec la chronologie, les traces de persistance et les mesures prises.</li>
+            <li><strong>Audit des droits du serveur de fichiers</strong> : partages ouverts à tous, données de paie lisibles par tout le personnel, mots de passe en clair, puis une proposition de droits par service.</li>
+          </ul>
+          <div class="chips"><span class="chip">Active Directory</span><span class="chip">PingCastle</span><span class="chip">HardenAD</span><span class="chip">Tiering</span><span class="chip">Sysmon</span><span class="chip">Hayabusa</span><span class="chip">PowerShell</span></div>
+        </div>
+        <div class="side">
+          <div class="block">
+            <h3>Le résultat</h3>
+            <p>Le score de risque PingCastle de l'annuaire est passé de <strong>95 à 15</strong> sur 100 (0 étant le meilleur score) : 50 après les premières corrections, puis 15 après le modèle par tiers et la fin de la remédiation.</p>
+            <p style="margin-top:10px">Lors de l'intrusion simulée, l'attaquant n'a pu atteindre ni le contrôleur de domaine, ni le serveur de fichiers : le cloisonnement par tiers et le durcissement des serveurs l'en ont empêché.</p>
+          </div>
+          <div class="block improve">
+            <h3>Ce que j'en retiens</h3>
+            <p>Une correction n'est acquise que lorsqu'elle est prouvée : une modification que je croyais appliquée ne l'était pas, et seul un nouvel audit l'a révélé. J'ai aussi appris qu'un bon score ne suffit pas : un outil vérifie qu'un réglage existe, pas toujours qu'il s'applique réellement aux machines.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="proof full"><button data-src="../assets/preuves/pingcastle-95-depart.jpg"><img src="../assets/preuves/pingcastle-95-depart.jpg" alt="Score PingCastle de 95 sur 100 au départ" loading="lazy"></button><figcaption><b>PingCastle · Départ : 95/100</b>Annuaire tel que repris, niveau de risque critique.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/pingcastle-50-apres-audit.jpg"><img src="../assets/preuves/pingcastle-50-apres-audit.jpg" alt="Score PingCastle de 50 sur 100 après les premières corrections" loading="lazy"></button><figcaption><b>PingCastle · Après l'audit : 50/100</b>Premières corrections, faites sans attendre le modèle par tiers.</figcaption></figure>
+        <figure class="proof full"><button data-src="../assets/preuves/pingcastle-15-final.jpg"><img src="../assets/preuves/pingcastle-15-final.jpg" alt="Score PingCastle de 15 sur 100 à la fin" loading="lazy"></button><figcaption><b>PingCastle · Final : 15/100</b>Après le durcissement, le modèle par tiers et la fin de la remédiation.</figcaption></figure>
       </div>
     </div>
 
